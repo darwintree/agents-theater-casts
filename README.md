@@ -31,9 +31,9 @@ packs/
    agy plugin disable agents-theater-cast-sc
    ```
 
-2. **软链到 `agents-theater-mcp` 工作区（已被主仓 `.gitignore` 忽略）**
+2. **复制到 `agents-theater-mcp` 工作区（已被主仓 `.gitignore` 忽略；注意 Antigravity 插件扫描不追踪 `.agents/plugins/` 下的软链）**
    ```bash
-   ln -s "$(pwd)/packs/agents-theater-cast-sc" ../agents-theater-mcp/.agents/plugins/agents-theater-cast-sc
+   cp -R ./packs/agents-theater-cast-sc ../agents-theater-mcp/.agents/plugins/agents-theater-cast-sc
    ```
 
 挂载后，在 `theater-director` 会话中串行调用 `theater_spawn({ actor: "<id>" })`（`persona` 可省略，或仅填本场临时补充设定）→ `invoke_subagent({ TypeName: "<角色 agent 名>", ... })` 即可开演。
